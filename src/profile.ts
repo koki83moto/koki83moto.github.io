@@ -7,6 +7,6 @@ export const profile = {
     '日常の「ちょっと困った」を AI とコードで解決するアプリを作っています。ここに自己紹介を書いてください。',
   links: [
     { label: 'GitHub', url: 'https://github.com/koki83moto' },
-    // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/xxxx' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/koki-hirano-b68b11451' },
   ],
 };
