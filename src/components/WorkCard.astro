@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { work: CollectionEntry<'works'> }
+const { work } = Astro.props;
+const d = work.data;
+const ym = `${d.date.getFullYear()}.${String(d.date.getMonth() + 1).padStart(2, '0')}`;
+---
+<a class="card" href={`${import.meta.env.BASE_URL}works/${work.id}/`} data-category={d.category}>
+  {d.image ? <img src={d.image} alt="" loading="lazy" /> : <div class="ph">{d.title.slice(0, 1)}</div>}
+  <div class="body">
+    <p class="meta">{d.category} · {ym}{d.context && ` · ${d.context}`}</p>
+    <h3>{d.title}</h3>
+    <p class="summary">{d.summary}</p>
+    <ul class="chips">{d.tech.slice(0, 4).map((t) => <li class="chip">{t}</li>)}</ul>
+  </div>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  img, .ph { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .ph { display: grid; place-items: center; font-size: 48px; font-weight: 700; color: var(--accent);
+    background: linear-gradient(135deg, var(--chip), var(--card)); }
+  .body { padding: 16px 18px 20px; }
+  .meta { margin: 0; font-size: 12px; color: var(--muted); }
+  h3 { margin: 4px 0 6px; font-size: 18px; }
+  .summary { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+</style>

@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { profile } from '../profile';
+
+const works = (await getCollection('works', ({ data }) => !data.draft)).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const categories = [...new Set(works.map((w) => w.data.category))];
+---
+<Base>
+  <section class="hero">
+    <p class="kicker">{profile.title}</p>
+    <h1>{profile.name}</h1>
+    <p class="intro">{profile.intro}</p>
+    <ul class="links">{profile.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
+  </section>
+
+  <section id="works">
+    <h2>Works <span class="count">{works.length}</span></h2>
+    <div class="filters" role="tablist">
+      <button class="on" data-f="all">すべて</button>
+      {categories.map((c) => <button data-f={c}>{c}</button>)}
+    </div>
+    <div class="grid">{works.map((w) => <WorkCard work={w} />)}</div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll<HTMLElement>('.grid > a').forEach((card) => {
+      card.style.display = b.dataset.f === 'all' || card.dataset.category === b.dataset.f ? '' : 'none';
+    });
+  }));
+</script>
+
+<style>
+  .hero { padding: 72px 0 40px; }
+  .kicker { color: var(--accent); font-weight: 600; margin: 0; }
+  h1 { font-size: clamp(36px, 6vw, 56px); margin: 4px 0 12px; line-height: 1.2; }
+  .intro { max-width: 640px; color: var(--muted); font-size: 17px; }
+  .links { display: flex; gap: 16px; list-style: none; padding: 0; }
+  h2 { font-size: 24px; margin: 40px 0 12px; }
+  .count { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .filters button { border: 1px solid var(--line); background: var(--card); color: var(--fg);
+    border-radius: 999px; padding: 4px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  .filters button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+</style>

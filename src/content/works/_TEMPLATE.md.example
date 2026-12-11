@@ -1,0 +1,19 @@
+---
+title: 作品名
+summary: 一覧に出る1〜2行の説明
+date: 2026-12-01
+category: Webアプリ   # Webアプリ / ゲーム / デスクトップアプリ / Chrome拡張 / ツール / その他
+tech: [TypeScript, React]
+repo: https://github.com/koki83moto/xxxx   # 公開リポジトリだけ。無ければ行ごと消す
+demo: https://example.com                   # 触れる URL。無ければ行ごと消す
+image: /images/xxxx.png                     # public/images/ に置いた画像。無ければ行ごと消す
+context: 個人開発
+featured: false
+draft: false
+---
+
+## どんな作品か
+
+## こだわったところ
+
+## 学んだこと
