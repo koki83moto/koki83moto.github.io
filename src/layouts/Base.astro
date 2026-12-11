@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { profile } from '../profile';
 interface Props { title?: string; description?: string }
 const { title, description = profile.intro } = Astro.props;
-const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} のポートフォリオ`;
+const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name}（${profile.nameEn}）のポートフォリオ`;
 ---
 <!doctype html>
 <html lang="ja">

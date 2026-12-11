@@ -13,6 +13,7 @@ const categories = [...new Set(works.map((w) => w.data.category))];
   <section class="hero">
     <p class="kicker">{profile.title}</p>
     <h1>{profile.name}</h1>
+    <p class="en">{profile.nameEn}</p>
     <p class="intro">{profile.intro}</p>
     <ul class="links">{profile.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
   </section>
@@ -40,7 +41,8 @@ const categories = [...new Set(works.map((w) => w.data.category))];
 <style>
   .hero { padding: 72px 0 40px; }
   .kicker { color: var(--accent); font-weight: 600; margin: 0; }
-  h1 { font-size: clamp(36px, 6vw, 56px); margin: 4px 0 12px; line-height: 1.2; }
+  h1 { font-size: clamp(36px, 6vw, 56px); margin: 4px 0 0; line-height: 1.2; }
+  .en { margin: 0 0 12px; color: var(--muted); letter-spacing: .08em; }
   .intro { max-width: 640px; color: var(--muted); font-size: 17px; }
   .links { display: flex; gap: 16px; list-style: none; padding: 0; }
   h2 { font-size: 24px; margin: 40px 0 12px; }
